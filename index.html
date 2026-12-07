@@ -19,9 +19,8 @@
         </a>
 
         <div class="d-flex align-items-center gap-2">
-          <button id="theme-toggle" type="button" class="btn btn-sm btn-outline-secondary">
-            Theme
-          </button>
+          <input type="checkbox" id="DarkModeToggle" aria-label="Toggle setting">
+          <label class="switch" id="DarkModeLabel" for="DarkModeToggle"></label>
         </div>
       </div>
     </nav>
@@ -29,7 +28,7 @@
 
 <div class="container my-4">
   <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
-    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="panel-timer">
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer">
       LockIn Timer
     </button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="panel-notes">
