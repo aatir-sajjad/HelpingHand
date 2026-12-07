@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpingHand</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="jquery.min.js"></script>
+    <script src="bootstrap.bundle.min.js"></script>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-md bg-1">
+
+      <div class="container-fluid">
+        <a class="navbar-brand" id="navbar" href="index.html">
+          <span class="fw-bold fs-3">HelpingHand</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          <input type="checkbox" id="DarkModeToggle" aria-label="Toggle setting">
+          <label class="switch" id="DarkModeLabel" for="DarkModeToggle"></label>
+        </div>
+      </div>
+    </nav>
+
+
+<div class="container my-4">
+  <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='Lockin.html'">
+      LockIn Timer
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='notes.html'">
+      Quick Notes
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='task.html'">
+      Task Tracker
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='resource.html'">
+      Resource Vault
+    </button>
+  </div>
+</div>
+
+
+    <script src="index.js" defer></script>
+  </body>
+</html>
