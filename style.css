@@ -1,0 +1,32 @@
+/* 1. Default Light Mode */
+:root {
+  --bg-main: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent-primary: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-secondary: #10B981;
+}
+
+
+[data-theme="dark"] {
+  --bg-main: #09090B;
+  --bg-surface: #18181B;
+  --border-subtle: #27272A;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --accent-primary: #8B5CF6;
+  --accent-hover: #7C3AED;
+  --accent-secondary: #06B6D4;
+}
+
+@font-face {
+    font-family: "clash";
+    src: url(Font/ClashDisplay-Variable.ttf) format('truetype');
+}
+#navbar {
+    font-family: 'clash', sans-serif;
+    font-weight: Bold;
+}
