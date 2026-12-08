@@ -26,23 +26,34 @@
     </nav>
 
 
-<div class="container my-4">
-  <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
-    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='Lockin.html'">
-      LockIn Timer
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='notes.html'">
-      Quick Notes
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='task.html'">
-      Task Tracker
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='resource.html'">
-      Resource Vault
-    </button>
-  </div>
-</div>
+    <div class="container my-4">
+      <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='Lockin.html'">
+          LockIn Timer
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='notes.html'">
+          Quick Notes
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='task.html'">
+          Task Tracker
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='resource.html'">
+          Resource Vault
+        </button>
+      </div>
+    </div>
 
+      <div id="stopwatch" class="p-4 p-md-5 text-center">
+        <div id="display" class="display-1 fw-bold mb-4">
+          <span>00:00:00</span>
+        </div>
+
+        <div id="lockin_btn" class="d-flex justify-content-center gap-2">
+            <button id="startBtn" onclick="start()" class="btn btn-lg fw-bold px-4">Start</button>
+            <button id="stopBtn" onclick="stop()" class="btn btn-lg fw-bold px-4">Stop</button>
+            <button id="resetBtn" onclick="reset()" class="btn btn-lg fw-bold px-4">Reset</button>
+        </div>
+      </div>
 
     <script src="index.js" defer></script>
   </body>

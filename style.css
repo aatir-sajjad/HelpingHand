@@ -95,3 +95,10 @@ body{
     left: 1.75rem;
     background: linear-gradient(180deg,#777,#3a3a3a);
 }
+#stopwatch{
+    background-color: var(--bg-main);
+    color: var(--text-secondary);
+}
+#lockinbtn:hover{
+    font-family: 'clash', sans-serif;
+}
