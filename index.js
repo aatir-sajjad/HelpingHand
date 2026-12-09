@@ -3,12 +3,19 @@ const darkmode = document.getElementById('DarkModeToggle');
 const display = document.getElementById("display");
 let timer = null;
 let isRunning = false;
+let afterStop = false;
 let [seconds, minutes, hours] = [0, 0, 0];
 const modal = document.getElementById("popupModal");
 const form = document.getElementById("popupForm");
 const saveeBtn = document.getElementById("saveForm");
 const closeBtn = document.getElementById("closeForm");
 const tasks = document.getElementById("tasks");
+const taskList = document.getElementById("taskList");
+const taskBoard = document.getElementById("taskBoard");
+
+if (taskList) {
+    taskList.classList.add("d-none");
+}
 
 const enableDarkmode = () => {
     document.body.classList.add('darkmode');
@@ -52,6 +59,9 @@ function start(){
     if (isRunning == false){
         modal.showModal();
     }
+    if (afterStop == true){
+        runStopwatch()
+    }
 }
 function runStopwatch(){
     isRunning = true;
@@ -63,8 +73,8 @@ function runStopwatch(){
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     const task = form.task.value.trim();
-    if (task) {
-        tasks.innerHTML = `${task}`;
+    if (task !== ""){
+        addNewRow(task)
     }
     form.reset();
     modal.close();
@@ -78,10 +88,19 @@ closeBtn.addEventListener("click", () => {
 });
 function stop(){
     clearInterval(timer);
+    afterStop = true;
 }
 function reset(){
     clearInterval(timer);
     [seconds, minutes, hours] = [0, 0, 0];
     display.innerHTML = "00:00:00";
-        isRunning = false;
+    isRunning = false;
+    afterStop = false;
+}
+function addNewRow(task){
+    const newRow = taskList.cloneNode(true);
+    newRow.removeAttribute("id")
+    newRow.classList.remove("d-none")
+    newRow.querySelector("#tasks").textContent = task;
+    taskBoard.appendChild(newRow);
 }
