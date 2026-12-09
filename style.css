@@ -102,3 +102,60 @@ body{
 #lockinbtn:hover{
     font-family: 'clash', sans-serif;
 }
+#popupModal{
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: 'clash', sans-serif;
+}
+#taskList{
+    padding: 0.375rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    flex-direction: row;
+    justify-content: space-between;
+}
+.save-task {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.save-task:hover {
+  background-color: #f4f4f5;
+  transform: translateY(-1px);
+}
+
+.save-task img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0);
+}
+
+body.darkmode .save-task {
+  background-color: #18181b;
+  border-color: #3f3f46;
+  color: #ffffff;
+}
+
+body.darkmode .save-task:hover {
+  background-color: #27272a;
+}
+
+body.darkmode .save-task img {
+  filter: brightness(0) invert(1);
+}
+#taskName{
+    color: var(--text-secondary);
+    justify-content: flex-start;
+    margin: 0;
+}
+#timerIcon{
+    justify-content: flex-end; 
+}
