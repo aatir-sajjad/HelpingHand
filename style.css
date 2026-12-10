@@ -151,6 +151,11 @@ body.darkmode .save-task:hover {
 body.darkmode .save-task img {
   filter: brightness(0) invert(1);
 }
+#activetaskName{
+    color: var(--text-secondary);
+    justify-content: flex-start;
+    margin: 0;
+}
 #taskName{
     color: var(--text-secondary);
     justify-content: flex-start;

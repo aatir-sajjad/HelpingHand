@@ -12,6 +12,11 @@ const closeBtn = document.getElementById("closeForm");
 const tasks = document.getElementById("tasks");
 const taskList = document.getElementById("taskList");
 const taskBoard = document.getElementById("taskBoard");
+const activetaskName = document.getElementById("task");
+const saveActiveBtn = document.getElementById("save-activetask");
+const editActiveBtn = document.getElementById("edit-activetask");
+const deleteActiveBtn = document.getElementById("delete-activetask");
+const completedTask = JSON.parse(localStorage.getItem('completedTask')) || [];
 
 if (taskList) {
     taskList.classList.add("d-none");
@@ -19,27 +24,29 @@ if (taskList) {
 
 const enableDarkmode = () => {
     document.body.classList.add('darkmode');
-    darkmode.checked = true;
+    if (darkmode) darkmode.checked = true;
     localStorage.setItem('darkmode' , 'active');
 }
 
 const disableDarkmode = () => {
     document.body.classList.remove('darkmode');
-    darkmode.checked = false;
+    if (darkmode) darkmode.checked = false;
     localStorage.setItem('darkmode' , null);
 }
 
 if (dark === "active") enableDarkmode()
 
-darkmode.addEventListener("click" , () =>{
-    dark = localStorage.getItem('darkmode')
-    if(dark !== "active"){
-        enableDarkmode()
-    }
-    else{
-        disableDarkmode()
-    }
-})
+if (darkmode) {
+    darkmode.addEventListener("click" , () =>{
+        dark = localStorage.getItem('darkmode')
+        if(dark !== "active"){
+            enableDarkmode()
+        }
+        else{
+            disableDarkmode()
+        }
+    })
+}
 function stopwatch(){
     seconds++;
     if (seconds >= 60){
@@ -53,11 +60,11 @@ function stopwatch(){
     let h = hours < 10 ? "0" + hours : hours;
     let m = minutes < 10 ? "0" + minutes : minutes;
     let s = seconds < 10 ? "0" + seconds : seconds;
-    display.innerHTML = h + ":" + m + ":" + s
+    if (display) display.innerHTML = h + ":" + m + ":" + s;
 }
 function start(){
     if (isRunning == false){
-        modal.showModal();
+        if (modal) modal.showModal();
     }
     if (afterStop == true){
         runStopwatch()
@@ -70,22 +77,26 @@ function runStopwatch(){
     }
     timer = setInterval(stopwatch , 1000);
 }
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const task = form.task.value.trim();
-    if (task !== ""){
-        addNewRow(task)
-    }
-    form.reset();
-    modal.close();
-    runStopwatch();
-});
+if (form) {
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const activetask = form.task.value.trim();
+        if (activetask && activetaskName) {
+            activetaskName.innerHTML = `${activetask}`;
+        }
+        form.reset();
+        modal.close();
+        runStopwatch();
+    });
+}
 
-closeBtn.addEventListener("click", () => {
-    form.reset();
-    modal.close();
-    runStopwatch();
-});
+if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+        form.reset();
+        modal.close();
+        runStopwatch();
+    });
+}
 function stop(){
     clearInterval(timer);
     afterStop = true;
@@ -97,10 +108,39 @@ function reset(){
     isRunning = false;
     afterStop = false;
 }
-function addNewRow(task){
+
+if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
+    const taskName = activetaskName.textContent.trim()
+    const timeSpent = display.textContent.trim()
+
+    if (!taskName || taskName == "No Active Task"){
+        alert('Please set an active task first.');
+        return;
+    }
+
+    completedTask.push({
+    id: Date.now(),
+    name: taskName,
+    status: 'Done',
+    duration: timeSpent,
+    completedAt: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem('completedTask', JSON.stringify(completedTask));
+
+    reset()
+})
+
+function addNewRow(item) {
+    if (!taskList || !taskBoard) return;
+
     const newRow = taskList.cloneNode(true);
-    newRow.removeAttribute("id")
-    newRow.classList.remove("d-none")
-    newRow.querySelector("#tasks").textContent = task;
+    newRow.classList.remove("d-none");
+    newRow.querySelector("h4").textContent = `${item.name} — ${item.duration} (${item.status})`;
+
     taskBoard.appendChild(newRow);
+}
+
+if (taskBoard && taskList) {
+    completedTask.forEach((item) => addNewRow(item));
 }

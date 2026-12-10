@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HelpingHand</title>
+    <title>Lockin Timer</title>
     <link rel="stylesheet" href="bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="jquery.min.js"></script>
@@ -69,16 +69,15 @@
       </form>
     </dialog>
 
-    <div id="onetaskBoard">
+
       <div id="onetask" class="taskRow d-flex justify-content-between align-items-center w-75 mt-3 px-4 py-3 mx-auto">
-        <div id="taskName" class="text-start"><h4 id="tasks">Empty</h4></div>
-        <div class="actions d-flex align-items-center gap-2" id="timerIcon">
-          <button class="save-task" type="button" aria-label="Done"><img src="Icons/done.png" alt="Done"></button>
-          <button class="save-task" type="button" aria-label="Edit"><img src="Icons/edit.png" alt="Edit"></button>
-          <button class="save-task" type="button" aria-label="Delete"><img src="Icons/delete.png" alt="Delete"></button>
+        <div id="activetaskName" class="text-start"><h4 id="task">No Active Task</h4></div>
+        <div class="actions d-flex align-items-center gap-2" id="activetaskIcon">
+          <button class="save-task" id="save-activetask" type="button" aria-label="Done"><img src="Icons/done.png" alt="Done"></button>
+          <button class="save-task" id="edit-activetask" type="button" aria-label="Edit"><img src="Icons/edit.png" alt="Edit"></button>
+          <button class="save-task" id="delete-activetask" type="button" aria-label="Delete"><img src="Icons/delete.png" alt="Delete"></button>
         </div>
       </div>
-    </div>
 
     <script src="index.js" defer></script>
   </body>
