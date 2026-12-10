@@ -120,30 +120,27 @@ function reset(){
     afterStop = false;
 }
 
-if (saveActiveBtn) {
-    saveActiveBtn.addEventListener("click", () => {
-        const taskName = activetaskName.textContent.trim();
-        const timeSpent = display.textContent.trim();
+if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
+    const taskName = activetaskName.textContent.trim()
+    const timeSpent = display.textContent.trim()
 
-        if (!taskName || taskName === "No Active Task") {
-            alert("Please set an active task first.");
-            return;
-        }
+    if (!taskName || taskName == "No Active Task"){
+        alert('Please set an active task first.');
+        return;
+    }
 
-        completedTask.push({
-            id: Date.now(),
-            name: taskName,
-            status: "Done",
-            duration: timeSpent,
-            completedAt: new Date().toLocaleDateString()
-        });
-
-        localStorage.setItem("completedTask", JSON.stringify(completedTask));
-
-        activetaskName.textContent = "No Active Task";
-        reset();
+    completedTask.push({
+    id: Date.now(),
+    name: taskName,
+    status: 'Done',
+    duration: timeSpent,
+    completedAt: new Date().toLocaleDateString()
     });
-}
+
+    localStorage.setItem('completedTask', JSON.stringify(completedTask));
+    activetaskName.textContent = "No Active Task";
+    reset()
+})
 
 function addNewRow(item) {
     if (!taskList || !taskBoard) return;
@@ -181,6 +178,8 @@ if (CancelDel) {
     });
 }
 
+
+
 if (editActiveBtn) {
     editActiveBtn.addEventListener("click", () => {
         if (EditModal) EditModal.showModal();
@@ -190,18 +189,16 @@ if (editActiveBtn) {
 if (Editform) {
     Editform.addEventListener("submit", (e) => {
         e.preventDefault();
-        const edited = Editform.Editedtask.value.trim();
-        if (edited && activetaskName) {
-            activetaskName.textContent = edited;
+        const activetask = Editform.Editedtask.value.trim();
+        if (activetask && activetaskName) {
+            activetaskName.innerHTML = `${activetask}`;
         }
-        Editform.reset();
         EditModal.close();
     });
 }
 
 if (CancelEdit) {
     CancelEdit.addEventListener("click", () => {
-        Editform.reset();
         if (EditModal) EditModal.close();
     });
 }
