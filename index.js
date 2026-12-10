@@ -6,13 +6,24 @@ let isRunning = false;
 let afterStop = false;
 let [seconds, minutes, hours] = [0, 0, 0];
 const modal = document.getElementById("popupModal");
+const ConfirmModal = document.getElementById("confirmModal");
+const ConfirmSaveModal = document.getElementById("confirmSaveModal");
+const EditModal = document.getElementById("EditModal");
 const form = document.getElementById("popupForm");
+const Editform = document.getElementById("EditForm");
 const saveeBtn = document.getElementById("saveForm");
+const YesDel = document.getElementById("YesDel");
+const YesSave = document.getElementById("YesSave");
+const YesEdit = document.getElementById("YesEdit");
 const closeBtn = document.getElementById("closeForm");
+const CancelDel = document.getElementById("CancelDel");
+const CancelSave = document.getElementById("CancelSave");
+const CancelEdit = document.getElementById("CancelEdit");
 const tasks = document.getElementById("tasks");
 const taskList = document.getElementById("taskList");
 const taskBoard = document.getElementById("taskBoard");
 const activetaskName = document.getElementById("task");
+const EditedtaskName = document.getElementById("Editedtask");
 const saveActiveBtn = document.getElementById("save-activetask");
 const editActiveBtn = document.getElementById("edit-activetask");
 const deleteActiveBtn = document.getElementById("delete-activetask");
@@ -109,27 +120,30 @@ function reset(){
     afterStop = false;
 }
 
-if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
-    const taskName = activetaskName.textContent.trim()
-    const timeSpent = display.textContent.trim()
+if (saveActiveBtn) {
+    saveActiveBtn.addEventListener("click", () => {
+        const taskName = activetaskName.textContent.trim();
+        const timeSpent = display.textContent.trim();
 
-    if (!taskName || taskName == "No Active Task"){
-        alert('Please set an active task first.');
-        return;
-    }
+        if (!taskName || taskName === "No Active Task") {
+            alert("Please set an active task first.");
+            return;
+        }
 
-    completedTask.push({
-    id: Date.now(),
-    name: taskName,
-    status: 'Done',
-    duration: timeSpent,
-    completedAt: new Date().toLocaleDateString()
+        completedTask.push({
+            id: Date.now(),
+            name: taskName,
+            status: "Done",
+            duration: timeSpent,
+            completedAt: new Date().toLocaleDateString()
+        });
+
+        localStorage.setItem("completedTask", JSON.stringify(completedTask));
+
+        activetaskName.textContent = "No Active Task";
+        reset();
     });
-
-    localStorage.setItem('completedTask', JSON.stringify(completedTask));
-
-    reset()
-})
+}
 
 function addNewRow(item) {
     if (!taskList || !taskBoard) return;
@@ -142,5 +156,52 @@ function addNewRow(item) {
 }
 
 if (taskBoard && taskList) {
-    completedTask.forEach((item) => addNewRow(item));
+    [...completedTask].reverse().forEach((item) => addNewRow(item));
+}
+
+if (deleteActiveBtn) {
+    deleteActiveBtn.addEventListener("click", () => {
+        if (ConfirmModal) ConfirmModal.showModal();
+    });
+}
+
+if (YesDel) {
+    YesDel.addEventListener("click", () => {
+        if (activetaskName) {
+            activetaskName.textContent = "No Active Task";
+        }
+        reset();
+        if (ConfirmModal) ConfirmModal.close();
+    });
+}
+
+if (CancelDel) {
+    CancelDel.addEventListener("click", () => {
+        if (ConfirmModal) ConfirmModal.close();
+    });
+}
+
+if (editActiveBtn) {
+    editActiveBtn.addEventListener("click", () => {
+        if (EditModal) EditModal.showModal();
+    });
+}
+
+if (Editform) {
+    Editform.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const edited = Editform.Editedtask.value.trim();
+        if (edited && activetaskName) {
+            activetaskName.textContent = edited;
+        }
+        Editform.reset();
+        EditModal.close();
+    });
+}
+
+if (CancelEdit) {
+    CancelEdit.addEventListener("click", () => {
+        Editform.reset();
+        if (EditModal) EditModal.close();
+    });
 }
