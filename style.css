@@ -165,3 +165,6 @@ body.darkmode .save-task img {
 #timerIcon{
     justify-content: flex-end; 
 }
+#tasktrackerStart{
+  color: var(--text-primary);
+}

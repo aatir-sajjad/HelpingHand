@@ -29,6 +29,9 @@ const deleteActiveBtn = document.getElementById("delete-activetask");
 const completedTask = JSON.parse(localStorage.getItem('completedTask')) || [];
 const DeleteTask = document.getElementById("DeleteTask")
 const DeleteConfirmModal = document.getElementById("DeleteConfirmModal");
+const TaskListDel = document.getElementById("ListlDel");
+let rowToDelete = null;
+let taskToDelete = null;
 
 
 if (taskList) {
@@ -136,15 +139,15 @@ if(ConfirmSaveModal) ConfirmSaveModal.addEventListener("submit", (e) => {
         return;
     }
 
-    completedTask.push({
+    const latestTasks = JSON.parse(localStorage.getItem('completedTask')) || [];
+    latestTasks.push({
     id: Date.now(),
     name: taskName,
     status: 'Done',
     duration: timeSpent,
     completedAt: new Date().toLocaleDateString()
     });
-
-    localStorage.setItem('completedTask', JSON.stringify(completedTask));
+    localStorage.setItem('completedTask', JSON.stringify(latestTasks));
     activetaskName.textContent = "No Active Task";
     ConfirmSaveModal.close()
     reset()
@@ -158,22 +161,40 @@ if (CancelSave) {
 
 function addNewRow(item) {
     if (!taskList || !taskBoard) return;
-
+    document.getElementById("tasktrackerStart").classList.add("d-none")
     const newRow = taskList.cloneNode(true);
     newRow.classList.remove("d-none");
     newRow.querySelector("h4").textContent = `${item.name} — ${item.duration} (${item.status})`;
 
     const delBtn = newRow.querySelector(".save-task");
     if (delBtn) delBtn.addEventListener("click", () => {
-            if (DeleteConfirmModal) DeleteConfirmModal.showModal();
+        rowToDelete = newRow;
+        taskToDelete = item;
+        if (DeleteConfirmModal) DeleteConfirmModal.showModal();
         });
-    
-    if(DeleteConfirmModal) DeleteConfirmModal.addEventListener("submit", (e) => {
-        e.preventDefault();
-        addNewRow.removeChild(this)
-    })
     taskBoard.appendChild(newRow);
 }
+if (DeleteConfirmModal) {
+    DeleteConfirmModal.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (rowToDelete) rowToDelete.remove();
+        if (taskToDelete) {
+            for (let i = 0; i < completedTask.length; i++) {
+                if (completedTask[i].id === taskToDelete.id) {
+                    completedTask.splice(i, 1);
+                    break;
+                }
+            }
+            localStorage.setItem("completedTask", JSON.stringify(completedTask));
+        }
+        rowToDelete = null;
+        taskToDelete = null;
+        DeleteConfirmModal.close();
+    });
+}
+if (TaskListDel) TaskListDel.addEventListener("click", () => {
+    DeleteConfirmModal.close();
+})
 
 if (taskBoard && taskList) {
     [...completedTask].reverse().forEach((item) => addNewRow(item));
