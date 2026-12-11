@@ -14,7 +14,6 @@ const Editform = document.getElementById("EditForm");
 const saveeBtn = document.getElementById("saveForm");
 const YesDel = document.getElementById("YesDel");
 const YesSave = document.getElementById("YesSave");
-const YesEdit = document.getElementById("YesEdit");
 const closeBtn = document.getElementById("closeForm");
 const CancelDel = document.getElementById("CancelDel");
 const CancelSave = document.getElementById("CancelSave");
@@ -28,6 +27,9 @@ const saveActiveBtn = document.getElementById("save-activetask");
 const editActiveBtn = document.getElementById("edit-activetask");
 const deleteActiveBtn = document.getElementById("delete-activetask");
 const completedTask = JSON.parse(localStorage.getItem('completedTask')) || [];
+const DeleteTask = document.getElementById("DeleteTask")
+const DeleteConfirmModal = document.getElementById("DeleteConfirmModal");
+
 
 if (taskList) {
     taskList.classList.add("d-none");
@@ -121,6 +123,11 @@ function reset(){
 }
 
 if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
+    if(ConfirmSaveModal) ConfirmSaveModal.showModal();
+    })
+
+if(ConfirmSaveModal) ConfirmSaveModal.addEventListener("submit", (e) => {
+    e.preventDefault();
     const taskName = activetaskName.textContent.trim()
     const timeSpent = display.textContent.trim()
 
@@ -139,8 +146,15 @@ if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
 
     localStorage.setItem('completedTask', JSON.stringify(completedTask));
     activetaskName.textContent = "No Active Task";
+    ConfirmSaveModal.close()
     reset()
 })
+
+if (CancelSave) {
+    CancelSave.addEventListener("click", () => {
+        if (ConfirmSaveModal) ConfirmSaveModal.close();
+    });
+}
 
 function addNewRow(item) {
     if (!taskList || !taskBoard) return;
@@ -149,6 +163,15 @@ function addNewRow(item) {
     newRow.classList.remove("d-none");
     newRow.querySelector("h4").textContent = `${item.name} — ${item.duration} (${item.status})`;
 
+    const delBtn = newRow.querySelector(".save-task");
+    if (delBtn) delBtn.addEventListener("click", () => {
+            if (DeleteConfirmModal) DeleteConfirmModal.showModal();
+        });
+    
+    if(DeleteConfirmModal) DeleteConfirmModal.addEventListener("submit", (e) => {
+        e.preventDefault();
+        addNewRow.removeChild(this)
+    })
     taskBoard.appendChild(newRow);
 }
 

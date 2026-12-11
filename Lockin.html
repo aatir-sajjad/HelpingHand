@@ -91,7 +91,10 @@
 
     <dialog id="confirmSaveModal" class="justify-content-center text-center Modal">
       <form id="confirmSaveForm" method="dialog">
-        <h2 class="pb-4">Do you really want to delete task?!</h2>
+        <h2 class="pb-4">Do you really want to Save task?!</h2>
+        <div class="alert alert-warning py-1 px-2 small d-inline-block" role="alert">
+          ⚠️ Please check your Task name before submitting.
+        </div>
         <div class="actions gap-4">
           <button class="tab-btn" type="submit" id="YesSave">Yes</button>
           <button class="tab-btn" type="button" id="CancelSave">Cancel</button>
