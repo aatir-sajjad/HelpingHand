@@ -9,12 +9,11 @@
   --accent-secondary: #10B981;
 }
 
-
-body.darkmode{
+body.darkmode {
   --bg-main: #09090B;
   --bg-surface: #18181B;
   --border-subtle: #27272A;
-  --text-primary: #FAFAFA;
+  --text-primary: #FFFFFF;
   --text-secondary: #A1A1AA;
   --accent-primary: #8B5CF6;
   --accent-hover: #7C3AED;
@@ -22,16 +21,43 @@ body.darkmode{
 }
 
 @font-face {
-    font-family: "clash";
-    src: url(Font/ClashDisplay-Variable.ttf) format('truetype');
+  font-family: "clash";
+  src: url("Font/ClashDisplay-Variable.ttf") format("truetype");
 }
+.font {
+  font-family: "clash";
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
 #navbar {
-    font-family: 'clash', sans-serif;
-    font-weight: Bold;
-    color: var(--text-primary) ;
+  font-family: "clash", sans-serif;
+  font-weight: bold;
+  color: var(--text-primary);
 }
-body{
-    background-color: var(--bg-main);
+
+#start {
+  background-color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  color: #FFFFFF;
+}
+
+#start:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+#examples {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+#examples:hover {
+  border-color: var(--accent-primary);
 }
 .tab-list {
   position: sticky;
