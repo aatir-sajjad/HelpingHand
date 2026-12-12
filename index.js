@@ -77,6 +77,7 @@ function stopwatch(){
     let m = minutes < 10 ? "0" + minutes : minutes;
     let s = seconds < 10 ? "0" + seconds : seconds;
     if (display) display.innerHTML = h + ":" + m + ":" + s;
+    localStorage.setItem("SavedTime", hours * 3600 + minutes * 60 + seconds)
 }
 function start(){
     if (isRunning == false){
@@ -92,6 +93,8 @@ function runStopwatch(){
         clearInterval(timer);
     }
     timer = setInterval(stopwatch , 1000);
+    localStorage.setItem("SavedRunning", "true");
+    localStorage.setItem("SavedStart", Date.now());
 }
 if (form) {
     form.addEventListener("submit", (e) => {
@@ -100,6 +103,7 @@ if (form) {
         if (activetask && activetaskName) {
             activetaskName.innerHTML = `${activetask}`;
         }
+        localStorage.setItem("SavedTask", activetask);
         form.reset();
         modal.close();
         runStopwatch();
@@ -116,6 +120,8 @@ if (closeBtn) {
 function stop(){
     clearInterval(timer);
     afterStop = true;
+    localStorage.setItem("SavedTime", hours * 3600 + minutes * 60 + seconds);
+    localStorage.setItem("SavedRunning", "false");
 }
 function reset(){
     clearInterval(timer);
@@ -123,6 +129,9 @@ function reset(){
     display.innerHTML = "00:00:00";
     isRunning = false;
     afterStop = false;
+    localStorage.removeItem("SavedTime");
+    localStorage.removeItem("SavedRunning");
+    localStorage.removeItem("SavedStart");
 }
 
 if(saveActiveBtn) saveActiveBtn.addEventListener("click" , () =>{
@@ -138,7 +147,7 @@ if(ConfirmSaveModal) ConfirmSaveModal.addEventListener("submit", (e) => {
         alert('Please set an active task first.');
         return;
     }
-
+    localStorage.removeItem("SavedTask");
     const latestTasks = JSON.parse(localStorage.getItem('completedTask')) || [];
     latestTasks.push({
     id: Date.now(),
@@ -212,6 +221,7 @@ if (YesDel) {
             activetaskName.textContent = "No Active Task";
         }
         reset();
+        localStorage.removeItem("SavedTask");
         if (ConfirmModal) ConfirmModal.close();
     });
 }
@@ -237,6 +247,7 @@ if (Editform) {
         if (activetask && activetaskName) {
             activetaskName.innerHTML = `${activetask}`;
         }
+        localStorage.setItem("SavedTask", activetask);
         EditModal.close();
     });
 }
@@ -245,4 +256,32 @@ if (CancelEdit) {
     CancelEdit.addEventListener("click", () => {
         if (EditModal) EditModal.close();
     });
+}
+let SavedTask = localStorage.getItem("SavedTask");
+if (SavedTask && activetaskName){
+    activetaskName.textContent = SavedTask;
+}
+let SavedTime = Number(localStorage.getItem("SavedTime")) || 0;
+let SavedRunning = localStorage.getItem("SavedRunning") === "true";
+let SavedStart = Number(localStorage.getItem("SavedStart")) || 0;
+
+if (SavedRunning && SavedStart > 0) {
+    SavedTime += Math.floor((Date.now() - SavedStart) / 1000);
+}
+
+if (SavedTime > 0 || SavedRunning) {
+    hours = Math.floor(SavedTime / 3600);
+    minutes = Math.floor((SavedTime % 3600) / 60);
+    seconds = SavedTime % 60
+
+    let h = hours < 10 ? "0" + hours : hours;
+    let m = minutes < 10 ? "0" + minutes : minutes;
+    let s = seconds < 10 ? "0" + seconds : seconds;
+    if (display) display.innerHTML = h + ":" + m + ":" + s;
+    
+    if (SavedRunning){
+        runStopwatch()
+    }else{
+        afterStop = true;
+    }
 }
