@@ -283,5 +283,42 @@ if (SavedTime > 0 || SavedRunning) {
         runStopwatch()
     }else{
         afterStop = true;
-    }
+    }}
+
+const NoteModal = document.getElementById("NoteModal");
+const noteTitle = document.getElementById("noteTitle");
+const noteBody = document.getElementById("noteBody");
+const EmptyNoteMsg = document.getElementById("EmptyNote");
+let TextPresent = false;
+
+function updateEmptyState() {
+  if (!EmptyNoteMsg) return;
+  if (TextPresent) {
+    EmptyNoteMsg.classList.add("d-none");
+  } else {
+    EmptyNoteMsg.classList.remove("d-none");
+  }
 }
+
+function NoteModalOpen() {
+  if (NoteModal) NoteModal.showModal();
+}
+
+function SaveNoteModal() {
+  if (!NoteModal || !noteTitle || !noteBody) return;
+
+  const titleText = noteTitle.value.trim();
+  const bodyText = noteBody.value.trim();
+
+  if (titleText.length > 0 && bodyText.length > 0) {
+    TextPresent = true;
+    updateEmptyState();
+    NoteModal.close();
+  }
+}
+
+function CloseNoteModal() {
+  if (NoteModal) NoteModal.close();
+}
+
+updateEmptyState();
