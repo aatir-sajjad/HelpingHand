@@ -198,3 +198,67 @@ body.darkmode .save-task img {
   padding-top: 4.5rem;
   font-family: "clash" , sans-serif;
 }
+.body-copy {
+  font-size: 1.25rem;  
+  font-weight: 400;   
+  line-height: 1.5; 
+  max-width: 62ch;    
+  opacity: 0.9; 
+}
+.site-footer {
+  background-color: var(--accent-secondary);
+  color: #FFFFFF;
+}
+
+.footer-copy {
+  max-width: 48ch;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-cta {
+  background-color: #FFFFFF;
+  color: #09090B;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              background-color 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.footer-cta:hover,
+.footer-cta:focus {
+  background-color: #09090B;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.footer-cta:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-meta-link {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-meta-link:hover,
+.footer-meta-link:focus {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+.footer-reachout {
+  color: rgba(255, 255, 255, 0.92);
+}
