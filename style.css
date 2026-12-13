@@ -262,3 +262,26 @@ body.darkmode .save-task img {
 .footer-reachout {
   color: rgba(255, 255, 255, 0.92);
 }
+#AddBtn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--text-primary);
+  border-radius: 8px;
+  background-color: var(--accent-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#AddBtn:hover {
+  background-color: var(--border-subtle);
+}
+
+#AddBtn img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0);
+}
+.lightText{
+  color: var(--text-secondary);
+}
