@@ -194,3 +194,7 @@ body.darkmode .save-task img {
 #tasktrackerStart{
   color: var(--text-primary);
 }
+.top-padding{
+  padding-top: 4.5rem;
+  font-family: "clash" , sans-serif;
+}

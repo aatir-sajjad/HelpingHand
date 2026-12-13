@@ -11,54 +11,129 @@
   </head>
   <body>
 
-    <nav class="navbar navbar-expand-md bg-1">
+    <header>
+      <nav class="navbar navbar-expand-md bg-1">
 
-      <div class="container-fluid">
-        <a class="navbar-brand" id="navbar" href="index.html">
-          <span class="fw-bold fs-3">HelpingHand</span>
-        </a>
+        <div class="container-fluid">
+          <a class="navbar-brand" id="navbar" href="index.html">
+            <span class="fw-bold fs-3">HelpingHand</span>
+          </a>
 
-        <div class="d-flex align-items-center gap-2">
-          <input type="checkbox" id="DarkModeToggle" aria-label="Toggle setting">
-          <label class="switch" id="DarkModeLabel" for="DarkModeToggle"></label>
+          <div class="d-flex align-items-center gap-2">
+            <input type="checkbox" id="DarkModeToggle" aria-label="Toggle setting">
+            <label class="switch" id="DarkModeLabel" for="DarkModeToggle"></label>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container my-4">
+        <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='Lockin.html'">
+            Focus Timer
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='notes.html'">
+            Quick Notes
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='task.html'">
+            Task Tracker
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='resource.html'">
+            Resource Vault
+          </button>
         </div>
       </div>
-    </nav>
+    </header>  
 
-    <div class="container my-4">
-      <div class="tab-list d-flex flex-wrap justify-content-center gap-2" role="tablist" aria-label="HelpingHand tools">
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='Lockin.html'">
-          Focus Timer
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='notes.html'">
-          Quick Notes
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='task.html'">
-          Task Tracker
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="true" data-tab="panel-timer" type="button" onclick="window.location.href='resource.html'">
-          Resource Vault
-        </button>
-      </div>
-    </div>
-
-    <section class="hero-section d-flex align-items-center pt-5 pb-2">
-      <div class="container text-center">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <h1 class="display-2 fw-bold tracking-tight mb-4 font">Helping Hand</h1>
-            <p class="lead mb-5">Everything a student can wish for!</p>
-            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
-              <a href="LockIn.html" id="start" class="btn btn-lg px-4 fw-semibold">Start Working</a>
-              <a href="#examples" id="examples" class="btn btn-lg px-4">How it works?</a>
+    <main>
+      <section class="hero-section d-flex align-items-center pt-5 pb-2">
+        <div class="container text-center">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <h1 class="display-2 fw-bold tracking-tight mb-4 font">Helping Hand</h1>
+              <p class="lead mb-5">Everything a student can wish for!</p>
+              <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                <a href="LockIn.html" id="start" class="btn btn-lg px-4 fw-semibold">Start Working</a>
+                <a href="#how" id="examples" class="btn btn-lg px-4">How it works?</a>
+              </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <div class="d-flex container top-padding">
+        <div class="row">
+          <div class="col-lg-12"> 
+            <h1 class="font">Stop Losing Track Mid-Study</h1>
+            <p class="lead mb-5">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vero, molestiae optio tempore reprehenderit quia, ipsum debitis ratione aut suscipit alias aliquid unde quisquam quo deserunt voluptate. Earum expedita ex fuga?</p>
+          </div>
+        </div>
       </div>
-    </section>
+
+      <div class="d-flex container top-padding">
+        <div class="row">
+          <div class="col-lg-12"> 
+            <h1 class="font pb-2">Everything in One Place!</h1>
+            <ul class="lead mb-5">
+              <li>Focus Timer</li>
+              <li>Quick Notes</li>
+              <li>Task Tracker</li>
+              <li>Resource Vault</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex container top-padding" id="how">
+        <div class="row">
+          <div class="col-lg-12"> 
+            <h1 class="font">How it works?</h1>
+            <ul class="lead mb-5">
+              <li>
+                <h3>Step 1:</h3>
+                <p class="px-4">
+                  <span class="fw-bold">Pick a task:</span> Decide what you're actually working on before starting the clock.</p>
+              </li>
+              <li>
+                <h3>Step 2:</h3>
+                <p class="px-4">
+                  <span class="fw-bold">Pick a task:</span> Run the timer, jot quick notes, and stay on one focused flow.
+                </p>
+              </li>
+              <li>
+                <h3>Step 3:</h3>
+                <p class="px-4"><span class="fw-bold">Complete & review:</span> Finish the task, log your progress, and move cleanly to the next block.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex container top-padding">
+        <div class="row">
+          <div class="col-lg-12"> 
+            <h1 class="font">Distraction Free UI</h1>
+            <p class="lead mb-5">UI of the website is made less eye catching and simple on purpose which helps the students to maintain focus on the task rather than getting overwhelmed by bloated menus.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex container top-padding">
+        <div class="row">
+          <div class="col-lg-12"> 
+            <h1 class="font pb-2">More Features!</h1>
+            <ul class="lead mb-5">
+              <li>Dark Mode for Late night sessions.</li>
+              <li>No need to download anything.</li>
+              <li><span class="fw-bold">Privacy :</span> Every session is stored locally.</li>
+              <li>Remember your progress even after refreshing or changing tabs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
 
-
+    </main>
+    
     <script src="index.js"></script>
   </body>
 </html>
