@@ -291,14 +291,14 @@ dialog::backdrop,
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
-#notesContainer {
+#notesContainer, #linksContainer {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.25rem;
   margin-top: 0.5rem;
 }
 
-.note-card {
+.note-card, .link-card {
   background-color: var(--bg-surface, #141416);
   color: var(--text-primary, #ffffff);
   border: 1px solid var(--border-subtle, #27272a);
@@ -310,13 +310,13 @@ dialog::backdrop,
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.note-card:hover {
+.note-card:hover, .link-card:hover {
   transform: translateY(-2px);
   border-color: var(--border-subtle, #3f3f46);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-.note-header {
+.note-header, .link-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -325,21 +325,21 @@ dialog::backdrop,
   border-bottom: 1px solid var(--border-subtle, #27272a);
 }
 
-.note-title {
+.note-title, .link-title {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0;
   word-break: break-word;
 }
 
-.note-actions {
+.note-actions, .link-actions {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   flex-shrink: 0;
 }
 
-.note-icon-btn {
+.note-icon-btn, .link-icon-btn {
   background: transparent;
   border: none;
   padding: 0.25rem;
@@ -351,18 +351,18 @@ dialog::backdrop,
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.note-icon-btn:hover {
+.note-icon-btn:hover, .link-icon-btn:hover {
   transform: scale(1.08);
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.note-icon-btn img {
+.note-icon-btn img , .link-icon-btn img {
   width: 18px;
   height: 18px;
   display: block;
 }
 
-.note-content {
+.note-content, .link-content {
   font-size: 0.95rem;
   line-height: 1.6;
   opacity: 0.88;

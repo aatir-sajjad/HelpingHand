@@ -400,3 +400,122 @@ function renderNotes() {
 
 renderNotes();
 updateEmptyState();
+
+
+
+const linkModal = document.getElementById("linkModal");
+const linkTitle = document.getElementById("linkTitle");
+const linkBody = document.getElementById("linkBody");
+const EmptylinkMsg = document.getElementById("Emptylink");
+let links = JSON.parse(localStorage.getItem("Resources")) || [];
+let editinglinkId = null;
+
+function updateEmptylinkState() {
+  if (!EmptylinkMsg) return;
+  if (links.length > 0) {
+    EmptylinkMsg.classList.add("d-none");
+  } else {
+    EmptylinkMsg.classList.remove("d-none");
+  }
+}
+
+function linkModalOpen() {
+  editinglinkId = null;
+  if (linkTitle) linkTitle.value = "";
+  if (linkBody) linkBody.value = "";
+  if (linkModal) linkModal.showModal();
+}
+
+function editlink(id) {
+  const target = links.find((link) => link.id === id);
+  if (!target || !linkModal || !linkTitle || !linkBody) return;
+
+  editinglinkId = id;
+  linkTitle.value = target.title;
+  linkBody.value = target.content;
+  linkModal.showModal();
+}
+
+function SavelinkModal() {
+  if (!linkModal || !linkTitle || !linkBody) return;
+
+  const titlelinkText = linkTitle.value.trim();
+  const bodylinkText = linkBody.value.trim();
+
+  if (titlelinkText.length > 0 && bodylinkText.length > 0) {
+    if (editinglinkId) {
+      links = links.map((link) =>
+        link.id === editinglinkId
+          ? { ...link, title: titlelinkText, content: bodylinkText }
+          : link
+      );
+      editinglinkId = null;
+    } else {
+      links.unshift({
+        id: generateId(),
+        title: titlelinkText,
+        content: bodylinkText
+      });
+    }
+
+    storinglink();
+    renderlinks();
+    updateEmptylinkState();
+    linkTitle.value = "";
+    linkBody.value = "";
+    linkModal.close();
+  }
+}
+
+function deletelink(id) {
+  links = links.filter((link) => link.id !== id);
+  if (editinglinkId === id) editinglinkId = null;
+  storinglink();
+  renderlinks();
+  updateEmptylinkState();
+}
+
+function storinglink() {
+  localStorage.setItem("Resources", JSON.stringify(links));
+}
+
+function formatLinkHref(rawUrl) {
+  const trimmed = rawUrl.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) {
+    return "#";
+  }
+  return `https://${trimmed}`;
+}
+
+function renderlinks() {
+  const linksContainer = document.getElementById("linksContainer");
+  if (!linksContainer) return;
+
+  linksContainer.innerHTML = links
+    .map(
+      (link) => `
+      <div class="link-card">
+        <div class="link-header">
+          <h3 class="link-title">
+            <a href="${formatLinkHref(link.content)}" target="_blank" rel="noopener noreferrer" class="link-title-anchor">
+              ${link.title}
+            </a>
+          </h3>
+          <div class="link-actions">
+            <button type="button" class="link-icon-btn" onclick="editlink('${link.id}')" aria-label="Edit link">
+              <img src="Icons/edit.png" alt="Edit link">
+            </button>
+            <button type="button" class="link-icon-btn" onclick="deletelink('${link.id}')" aria-label="Delete link">
+              <img src="Icons/delete.png" alt="Delete link">
+            </button>
+          </div>
+    `
+    )
+    .join("");
+}
+
+renderlinks();
+updateEmptylinkState();
