@@ -370,3 +370,7 @@ dialog::backdrop,
   white-space: pre-wrap;
   word-break: break-word;
 }
+.tab-btn.active {
+  background-color: var(--text-secondary);
+  color: #ffffff;
+}
