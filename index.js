@@ -289,11 +289,12 @@ const NoteModal = document.getElementById("NoteModal");
 const noteTitle = document.getElementById("noteTitle");
 const noteBody = document.getElementById("noteBody");
 const EmptyNoteMsg = document.getElementById("EmptyNote");
-let TextPresent = false;
+let notes = JSON.parse(localStorage.getItem("quickNotes")) || [];
+let editingNoteId = null;
 
 function updateEmptyState() {
   if (!EmptyNoteMsg) return;
-  if (TextPresent) {
+  if (notes.length > 0) {
     EmptyNoteMsg.classList.add("d-none");
   } else {
     EmptyNoteMsg.classList.remove("d-none");
@@ -301,7 +302,20 @@ function updateEmptyState() {
 }
 
 function NoteModalOpen() {
+  editingNoteId = null;
+  if (noteTitle) noteTitle.value = "";
+  if (noteBody) noteBody.value = "";
   if (NoteModal) NoteModal.showModal();
+}
+
+function editNote(id) {
+  const target = notes.find((note) => note.id === id);
+  if (!target || !NoteModal || !noteTitle || !noteBody) return;
+
+  editingNoteId = id;
+  noteTitle.value = target.title;
+  noteBody.value = target.content;
+  NoteModal.showModal();
 }
 
 function SaveNoteModal() {
@@ -311,14 +325,78 @@ function SaveNoteModal() {
   const bodyText = noteBody.value.trim();
 
   if (titleText.length > 0 && bodyText.length > 0) {
-    TextPresent = true;
+    if (editingNoteId) {
+      notes = notes.map((note) =>
+        note.id === editingNoteId
+          ? { ...note, title: titleText, content: bodyText }
+          : note
+      );
+      editingNoteId = null;
+    } else {
+      notes.unshift({
+        id: generateId(),
+        title: titleText,
+        content: bodyText
+      });
+    }
+
+    storingNote();
+    renderNotes();
     updateEmptyState();
+    noteTitle.value = "";
+    noteBody.value = "";
     NoteModal.close();
   }
 }
 
+function deleteNote(id) {
+  notes = notes.filter((note) => note.id !== id);
+  if (editingNoteId === id) editingNoteId = null;
+  storingNote();
+  renderNotes();
+  updateEmptyState();
+}
+
+function generateId() {
+  return Date.now().toString();
+}
+
+function storingNote() {
+  localStorage.setItem("quickNotes", JSON.stringify(notes));
+}
+
 function CloseNoteModal() {
+  editingNoteId = null;
+  if (noteTitle) noteTitle.value = "";
+  if (noteBody) noteBody.value = "";
   if (NoteModal) NoteModal.close();
 }
 
+function renderNotes() {
+  const notesContainer = document.getElementById("notesContainer");
+  if (!notesContainer) return;
+
+  notesContainer.innerHTML = notes
+    .map(
+      (note) => `
+      <div class="note-card">
+        <div class="note-header">
+          <h3 class="note-title">${note.title}</h3>
+          <div class="note-actions">
+            <button type="button" class="note-icon-btn" onclick="editNote('${note.id}')" aria-label="Edit note">
+              <img src="Icons/edit.png" alt="Edit note">
+            </button>
+            <button type="button" class="note-icon-btn" onclick="deleteNote('${note.id}')" aria-label="Delete note">
+              <img src="Icons/delete.png" alt="Delete note">
+            </button>
+          </div>
+        </div>
+        <p class="note-content">${note.content}</p>
+      </div>
+    `
+    )
+    .join("");
+}
+
+renderNotes();
 updateEmptyState();
